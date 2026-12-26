@@ -9,8 +9,8 @@
 | 公开源码、实际开发过程 | [仓库](https://github.com/Exaggerated-test/MoonFlat) 和 [main 提交历史](https://github.com/Exaggerated-test/MoonFlat/commits/main/) |
 | 主要实现语言、核心功能 | MoonBit 的[分块扫描](../framing.mbt)、[映射与展开](../mapping.mbt)、[流式接口](../stream.mbt)、[类型检查](../project.mbt)和 [CSV 编码](../csv.mbt) |
 | 使用说明与来源 | [README](../README.md) 说明目标、安装、配置、边界和引用。代码采用 [MIT](../LICENSE) |
-| 可运行演示 | [Wasm GC 订单示例](../cmd/main/main.mbt) 和[三套文件输入与配置](../examples/) |
-| 自动化测试与持续集成 | 下文的测试矩阵、[工作流](../.github/workflows/ci.yml)与[运行结果](https://github.com/Exaggerated-test/MoonFlat/actions/workflows/ci.yml) |
+| 可运行演示 | [Wasm GC 订单示例](../cmd/main/main.mbt) 和[三套文件输入与配置](https://github.com/Exaggerated-test/MoonFlat/tree/main/examples) |
+| 自动化测试与持续集成 | 下文的测试矩阵、[工作流](https://github.com/Exaggerated-test/MoonFlat/blob/main/.github/workflows/ci.yml)与[运行结果](https://github.com/Exaggerated-test/MoonFlat/actions/workflows/ci.yml) |
 | Mooncakes 发布 | [模块信息](../moon.mod)中声明版本与仓库。`moon package --list` 只生成本地包。正式发布后需在 [Mooncakes](https://mooncakes.io/) 核对命名空间、版本与可访问的包页面 |
 
 ## 1. 检查干净的源码树

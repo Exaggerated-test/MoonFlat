@@ -41,3 +41,5 @@ jobs:
         run: node bench/run.mjs --sizes 1
       - name: Build the Mooncakes source archive
         run: moon package --list
+      - name: Verify relative documentation links in the Mooncakes archive
+        run: python3 .github/scripts/check-package-links.py _build/publish/*.zip

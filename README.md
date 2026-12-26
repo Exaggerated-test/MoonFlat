@@ -138,7 +138,7 @@ npm test
 moon package --list
 ```
 
-`npm test` 会构建 JS 版本、在两个目标执行 MoonBit 测试、再运行 Node.js 测试。Windows PowerShell 禁止执行 npm 脚本时可用 `npm.cmd test`。详见[验证步骤和测试覆盖](docs/verification.md)、[基准说明](bench/README.md)和 [GitHub Actions](.github/workflows/ci.yml)。
+`npm test` 会构建 JS 版本、在两个目标执行 MoonBit 测试、再运行 Node.js 测试。Windows PowerShell 禁止执行 npm 脚本时可用 `npm.cmd test`。详见[验证步骤和测试覆盖](docs/verification.md)、[基准说明](bench/README.md)和 [GitHub Actions](https://github.com/Exaggerated-test/MoonFlat/actions/workflows/ci.yml)。
 
 ## 来源与许可证
 
