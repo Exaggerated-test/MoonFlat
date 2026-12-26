@@ -1,0 +1,6 @@
+import {
+  "Exaggerated-test/moonflat" @flat,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

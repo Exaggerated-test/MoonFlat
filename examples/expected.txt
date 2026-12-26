@@ -1,0 +1,6 @@
+order_id,sku,quantity
+ORD-7,"A,1",2
+ORD-8,C,1
+
+Rows written: 2
+/orders/0/items/1/qty: null

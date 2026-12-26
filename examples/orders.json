@@ -1,0 +1,15 @@
+{
+  "orders": [
+    {
+      "items": [
+        { "sku": "A,1", "qty": 2 },
+        { "sku": "B", "qty": null }
+      ],
+      "id": "ORD-7"
+    },
+    {
+      "id": "ORD-8",
+      "items": [{ "sku": "C", "qty": 1 }]
+    }
+  ]
+}
