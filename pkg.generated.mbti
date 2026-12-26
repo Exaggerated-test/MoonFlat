@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "Exaggerated-test/moonflat"
+
+// Values
+pub fn project(StringView, parents~ : String, children~ : String, columns~ : Array[Column]) -> Report raise
+
+// Errors
+
+// Types and methods
+pub(all) struct Column {
+  heading : String
+  source : Source
+  kind : Kind
+}
+
+pub(all) enum Kind {
+  Text
+  Numeric
+  Flag
+}
+
+#derive(Eq)
+pub struct Problem {
+  pointer : String
+  reason : String
+}
+
+pub struct Report {
+  csv : String
+  written : Int32
+  problems : Array[Problem]
+}
+
+pub(all) enum Source {
+  Parent(String)
+  Item(String)
+}
+
+// Type aliases
+
+// Traits

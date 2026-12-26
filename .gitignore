@@ -1,0 +1,12 @@
+/_build/
+/target/
+/.mooncakes/
+/.moon/
+/.idea/
+/.vscode/
+.DS_Store
+*.tmp
+*.log
+.env
+.env.*
+/local/
