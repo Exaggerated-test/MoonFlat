@@ -1,0 +1,19 @@
+{
+  "meta": { "batch": "factory-03" },
+  "data": {
+    "devices": [
+      {
+        "groups": [
+          { "readings": [
+            { "at": "08:00", "metrics": { "temp": 25.60 }, "online": true },
+            { "at": "08:01", "metrics": { "temp": "NA" }, "online": false }
+          ] },
+          { "readings": [
+            { "at": "08:02", "metrics": { "temp": -0.50 }, "online": false }
+          ] }
+        ],
+        "info": { "serial": 9007199254740993, "site": "一号车间" }
+      }
+    ]
+  }
+}

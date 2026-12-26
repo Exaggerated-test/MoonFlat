@@ -1,0 +1,9 @@
+{
+  "records": "[*].products[*]",
+  "columns": [
+    { "name": "warehouse", "source": "parent.name", "type": "string" },
+    { "name": "sku", "source": "item.sku", "type": "string" },
+    { "name": "stock", "source": "item.stock", "type": "number" },
+    { "name": "unit_price", "source": "item.price", "type": "number" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "records": "orders[*].items[*]",
+  "columns": [
+    { "name": "order_id", "source": "parent.id", "type": "string" },
+    { "name": "sku", "source": "item.sku", "type": "string" },
+    { "name": "quantity", "source": "item.qty", "type": "number" }
+  ]
+}

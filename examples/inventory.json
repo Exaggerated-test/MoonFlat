@@ -1,0 +1,15 @@
+[
+  {
+    "name": "深圳, A区",
+    "products": [
+      { "sku": "A001", "stock": 120, "price": 29.90 },
+      { "sku": "A002", "stock": null, "price": 39.80 },
+      { "sku": "A003", "price": 59.00 },
+      { "sku": "A004", "stock": "20", "price": 31.00 }
+    ]
+  },
+  {
+    "name": "杭州仓库",
+    "products": [{ "sku": "B001", "stock": 0, "price": 5.00 }]
+  }
+]

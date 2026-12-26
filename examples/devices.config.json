@@ -1,0 +1,12 @@
+{
+  "records": "data.devices[*].groups[*].readings[*]",
+  "max_depth": 32,
+  "max_record_units": 1048576,
+  "columns": [
+    { "name": "设备编号", "source": "parent.info.serial", "type": "number" },
+    { "name": "位置", "source": "parent.info.site" },
+    { "name": "时刻", "source": "item.at", "type": "string" },
+    { "name": "温度", "source": "item.metrics.temp", "type": "number" },
+    { "name": "在线", "source": "item.online", "type": "boolean" }
+  ]
+}
