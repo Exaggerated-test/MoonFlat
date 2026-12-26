@@ -10,3 +10,9 @@
 .env
 .env.*
 /local/
+/out.csv
+/rejected.jsonl
+/devices.csv
+/devices.jsonl
+/inventory.csv
+/inventory.jsonl
