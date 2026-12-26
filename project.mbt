@@ -75,55 +75,38 @@ pub fn project(
     }
     headings[column.heading] = true
   }
-  let root = @json.parse(
-    input,
-    reject_duplicate_keys=true,
-    preserve_number_repr=true,
-  )
-  guard root is Object(obj) else { fail("Expected a root object") }
-  guard obj.get(parents) is Some(Array(groups)) else {
-    fail("Expected an array in root field '\{parents}'")
+  // Keep literal field names in this convenience API (including dots).
+  // Both APIs share traversal, type validation and CSV encoding.
+  let mapping : Mapping = {
+    prefix: [parents],
+    steps: [[children]],
+    max_depth: 256,
+    max_record_units: input.length(),
+    columns: columns.map(c => {
+      let (from_parent, key) = match c.source {
+        Parent(key) => (true, key)
+        Item(key) => (false, key)
+      }
+      MappedColumn::{
+        name: c.heading,
+        from_parent,
+        keys: [key],
+        kind: Some(c.kind),
+      }
+    }),
   }
   let out = StringBuilder()
-  write_record(out, columns.map(c => c.heading))
   let problems : Array[Problem] = []
-  let mut written = 0
-  for i, group in groups {
-    let base = "/\{pointer_key(parents)}/\{i}"
-    guard group is Object(parent) else {
-      problems.push({ pointer: base, reason: "expected object", })
-      continue
-    }
-    let items_path = base + "/" + pointer_key(children)
-    guard parent.get(children) is Some(Array(items)) else {
-      problems.push({ pointer: items_path, reason: "expected array", })
-      continue
-    }
-    for j, item in items {
-      let path = "\{items_path}/\{j}"
-      guard item is Object(record) else {
-        problems.push({ pointer: path, reason: "expected object", })
-        continue
-      }
-      let cells = []
-      for column in columns {
-        let (source, prefix, key) = match column.source {
-          Parent(key) => (parent, base, key)
-          Item(key) => (record, path, key)
-        }
-        match scalar(source.get(key), column.kind) {
-          Ok(field) => cells.push(field)
-          Err(reason) => {
-            problems.push({ pointer: prefix + "/" + pointer_key(key), reason, })
-            break
-          }
-        }
-      }
-      if cells.length() == columns.length() {
-        write_record(out, cells)
-        written += 1
-      }
-    }
-  }
+  let mut written = -1 // The first callback writes the CSV header.
+  let stream = Stream::start(
+    mapping,
+    row => {
+      out.write_string(row)
+      written += 1
+    },
+    (pointer, reason) => problems.push({ pointer, reason, }),
+  )
+  stream.feed(input)
+  stream.finish()
   { csv: out.to_string(), written, problems, }
 }

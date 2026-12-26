@@ -36,6 +36,11 @@ pub(all) enum Source {
   Item(String)
 }
 
+type Stream
+pub fn Stream::create(StringView, csv~ : (String) -> Unit, problem~ : (String, String) -> Unit) -> Self raise
+pub fn Stream::feed(Self, StringView) -> Unit raise
+pub fn Stream::finish(Self) -> Unit raise
+
 // Type aliases
 
 // Traits
