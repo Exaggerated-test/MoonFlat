@@ -1,0 +1,45 @@
+{
+  "environment": {
+    "node": "v24.15.0",
+    "v8": "13.6.233.17-node.48",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "chunkBytes": 65536,
+  "noteBytes": 0,
+  "results": [
+    {
+      "sizeMiB": 1,
+      "inputBytes": 1048576,
+      "elapsedMs": 280.376,
+      "firstRowMs": 89.124,
+      "throughputMiBps": 3.567,
+      "rows": 40058,
+      "rejected": 0,
+      "peakRssMiB": 74.461,
+      "csvSha256": "e6cf42956303ba9e4336a161c81964fea5894cc3551db8c29b5e34b4ef297bcb"
+    },
+    {
+      "sizeMiB": 10,
+      "inputBytes": 10485760,
+      "elapsedMs": 901.617,
+      "firstRowMs": 61.466,
+      "throughputMiBps": 11.091,
+      "rows": 393150,
+      "rejected": 0,
+      "peakRssMiB": 124.375,
+      "csvSha256": "5d96e3614a3eb467d1f4826727eaf03185be6ad6514a00b061abf35c2631bcdd"
+    },
+    {
+      "sizeMiB": 100,
+      "inputBytes": 104857600,
+      "elapsedMs": 6787.479,
+      "firstRowMs": 54.46,
+      "throughputMiBps": 14.733,
+      "rows": 3859918,
+      "rejected": 0,
+      "peakRssMiB": 190.234,
+      "csvSha256": "0c6cf1e178b2f75718108ac799fd2d38a7357c8ec6aef5bc52f23af8540f12b0"
+    }
+  ]
+}

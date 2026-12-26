@@ -156,6 +156,7 @@ async function convert({ config, input, output, errors, chunkSize }) {
     let rejected = 0;
     let header = true;
     const feed = create(spec, row => {
+      if (!header && written === 0) performance.mark('moonflat:first-row');
       csv.append(row);
       if (!header) written++;
       header = false;
