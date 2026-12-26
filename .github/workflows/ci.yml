@@ -1,0 +1,29 @@
+name: MoonFlat CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: moonbitlang/core/.github/actions/setup@ac6556a86464df0a802ca46a04ceec747106f36d
+        with:
+          version: latest
+      - run: moon check --target wasm-gc --deny-warn
+      - run: moon build --target wasm-gc --deny-warn
+      - run: moon test --target wasm-gc --deny-warn
+      - name: Compare the demo with its reference output
+        shell: bash
+        run: |
+          set -euo pipefail
+          moon run cmd/main -- --json "$(cat examples/orders.json)" | tr -d '\r' > "$RUNNER_TEMP/actual.txt"
+          diff -u examples/expected.txt "$RUNNER_TEMP/actual.txt"
