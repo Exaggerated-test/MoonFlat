@@ -1,0 +1,7 @@
+import {
+  "Exaggerated-test/moonflat" @flat,
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"

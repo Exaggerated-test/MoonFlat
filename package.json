@@ -1,0 +1,12 @@
+{
+  "name": "moonflat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "moon build --target js --release --deny-warn",
+    "test": "npm run build && moon test --target wasm-gc --deny-warn && moon test --target js --deny-warn && node --test tests/*.test.mjs",
+    "bench": "node bench/run.mjs"
+  }
+}
