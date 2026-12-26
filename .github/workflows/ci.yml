@@ -15,15 +15,29 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - uses: moonbitlang/core/.github/actions/setup@ac6556a86464df0a802ca46a04ceec747106f36d
         with:
           version: latest
+      - run: moon fmt --check
       - run: moon check --target wasm-gc --deny-warn
       - run: moon build --target wasm-gc --deny-warn
       - run: moon test --target wasm-gc --deny-warn
+      - run: moon check --target js --deny-warn
+      - run: moon build --target js --release --deny-warn
+      - run: moon test --target js --deny-warn
       - name: Compare the demo with its reference output
         shell: bash
         run: |
           set -euo pipefail
           moon run cmd/main -- --json "$(cat examples/orders.json)" | tr -d '\r' > "$RUNNER_TEMP/actual.txt"
           diff -u examples/expected.txt "$RUNNER_TEMP/actual.txt"
+      - name: Exercise the CLI and compare the example exports
+        run: node --test tests/*.test.mjs
+      - name: Verify a generated file against its reference digest
+        run: node bench/run.mjs --sizes 1
+      - name: Build the Mooncakes source archive
+        run: moon package --list
